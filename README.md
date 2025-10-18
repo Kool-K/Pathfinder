@@ -19,11 +19,11 @@
 
 ### 🚀 Live Demo
 
-**[Try Pathfinder Live!](https://your-project-name.onrender.com)**
+**[Try Pathfinder Live!](https://pathfinder-fbw4.onrender.com/)**
 
 ---
 
-![Pathfinder Screenshot](https://i.imgur.com/8x2T7M3.png)
+![Pathfinder Screenshot](static/images/pathfinder.png)
 ## ✨ Features
 
 * **Interactive Graph Creation:** Easily create, modify, and clear graphs by double-clicking to add nodes and using buttons to add edges.
