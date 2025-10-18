@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pathfinder - Algorithm Visualizer</title>
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='vis.min.css') }}">
+        <!-- <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/vis-network.min.js"></script> -->
+    </head>
+    <body>
+        <div id="toast-container"></div>
+        <div class="container">
+            <header class="header">
+                <h1>Pathfinder</h1>
+                <p>Interactive Graph Algorithm Visualizer</p>
+            </header>
+            <main class="main-content">
+                <!-- <aside class="control-panel">
+                    <h2>Graph Settings</h2>
+                    <div class="input-section">
+                        <h3>Create Graph</h3>
+                        <button id="add-node-btn" class="btn primary">Add Node</button>
+                        <button id="add-edge-btn" class="btn secondary">Add Edge</button>
+                        <button id="reset-graph-btn" class="btn danger">Clear Graph</button>
+                        <div class="node-edge-forms">
+                            <div id="add-node-form" class="hidden form-group">
+                                <label for="node-id">Node ID:</label>
+                                <input type="text" id="node-id" placeholder="e.g., A, 1">
+                                <button id="submit-add-node" class="btn success">Add</button>
+                            </div>
+                            <div id="add-edge-form" class="hidden form-group">
+                                <label for="edge-from">From:</label>
+                                <input type="text" id="edge-from" placeholder="Node A">
+                                <label for="edge-to">To:</label>
+                                <input type="text" id="edge-to" placeholder="Node B">
+                                <label for="edge-weight">Weight:</label>
+                                <input
+                                    type="number"
+                                    id="edge-weight"
+                                    value="1"
+                                    removed min = 1 due to bellman ford
+                                >
+                                <button id="submit-add-edge" class="btn success">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="algorithm-section">
+                        <h3>Choose Algorithm</h3>
+                        <div class="form-group">
+                            <label for="algorithm-select">Algorithm:</label>
+                            <select id="algorithm-select">
+                                <option value="">-- Select --</option>
+                                <option value="bfs">Breadth-First Search (BFS)</option>
+                                <option value="dfs">Depth-First Search (DFS)</option> 
+                                <option value="dijkstra">Dijkstra's Shortest Path</option>
+                                <option value="prim">Prim's Minimum Spanning Tree</option>
+                                <option value="kruskal">Kruskal's MST</option>
+                                <option value="bellman_ford">Bellman-Ford Shortest Path</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="start-node-group" style="display: none;">
+                            <label for="start-node-select">Start Node:</label>
+                            <select id="start-node-select"></select>
+                        </div>
+                        <div class="algorithm-actions">
+                            <button id="run-algo-btn" class="btn primary">Run</button>
+                            <button id="next-step-btn" class="btn secondary" disabled>Next Step</button>
+                            <button id="reset-algo-btn" class="btn danger" disabled>Reset</button>
+                        </div>
+                    </div>
+                </aside> -->
+                <aside class="control-panel">
+                    <h2>Graph Settings</h2>
+                    <div class="input-section">
+                        <h3>Create Graph</h3>
+                        <p>
+                            Use the editor below the graph to add/edit nodes and edges.
+                        </p>
+                        <h3>Create Graph</h3>
+                        <button id="add-node-btn" class="btn primary">Add Node</button>
+                        <button id="add-edge-btn" class="btn secondary">Add Edge</button>
+                        <button id="reset-graph-btn" class="btn danger">Clear Graph</button>
+                        <button id="reset-graph-btn" class="btn danger">Clear Graph</button>
+                    </div>
+                    <div class="algorithm-section">
+                        <h3>Choose Algorithm</h3>
+                        <div class="form-group">
+                            <label for="algorithm-select">Algorithm:</label>
+                            <select id="algorithm-select">
+                                <option value="">-- Select --</option>
+                                <option value="bfs">Breadth-First Search (BFS)</option>
+                                <option value="dfs">Depth-First Search (DFS)</option>
+                                <option value="dijkstra">Dijkstra's Shortest Path</option>
+                                <option value="bellman_ford">Bellman-Ford Shortest Path</option>
+                                <option value="prim">Prim's Minimum Spanning Tree</option>
+                                <option value="kruskal">Kruskal's MST</option>
+                                <option value="a_star">A* Search</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="start-node-group" style="display: none;">
+                            <label for="start-node-select">Start Node:</label>
+                            <select id="start-node-select"></select>
+                        </div>
+                        <div class="form-group" id="goal-node-group" style="display: none;">
+                            <label for="goal-node-select">Goal Node:</label>
+                            <select id="goal-node-select"></select>
+                        </div>
+                        <div class="algorithm-actions">
+                            <button id="run-algo-btn" class="btn primary">Run</button>
+                            <button id="next-step-btn" class="btn secondary" disabled>Next Step</button>
+                            <button id="reset-algo-btn" class="btn danger" disabled>Reset</button>
+                        </div>
+                    </div>
+                </aside>
+                <section class="visualization-area">
+                    <div id="graph-container"></div>
+                </section>
+                <aside class="info-panel">
+                    <h2>Explanation</h2>
+                    <div id="final-result-display" class="card hidden">
+                        <h3>Final Result</h3>
+                        <div id="final-result-content"></div>
+                    </div>
+                    <div id="explanation-text" class="card">
+                        <p>Welcome to Pathfinder! Build your graph, choose an algorithm, and visualize its steps.</p>
+                    </div>
+                    <h2>Current State</h2>
+                    <div id="current-state-display" class="card">
+                        <pre></pre>
+                    </div>
+                </aside>
+            </main>
+            <footer class="footer">
+                <p>&copy; 2023 Pathfinder. Built for learning.</p>
+            </footer>
+        </div>
+        <script type="text/javascript" src="{{ url_for('static', filename='vis.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

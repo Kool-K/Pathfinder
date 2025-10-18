@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pathfinder - Algorithm Visualizer</title>
+        <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='vis.min.css') }}">
+    </head>
+    <body>
+        <div id="toast-container"></div>
+        <div class="container">
+            <header class="header">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Pathfinder Logo" class="site-logo">
+                <h1>Pathfinder</h1>
+                <p>Interactive Graph Algorithm Visualizer</p>
+            </header>
+            <main class="main-content">
+                <aside class="control-panel">
+                    <h2>Graph Settings</h2>
+                    <div class="input-section">
+                        <h3>Create Graph</h3>
+                        <p>
+                            Double-click on the canvas to add a node. Use the button below to
+              connect them.
+                        </p>
+                        <button id="add-edge-btn" class="btn secondary">Add Edge</button>
+                        <button id="reset-graph-btn" class="btn danger">Clear Graph</button>
+                        <div class="node-edge-forms">
+                            <h3>Add Edge by ID</h3>
+                            <div class="form-group-inline">
+                                <input type="text" id="edge-from-input" placeholder="From">
+                                <input type="text" id="edge-to-input" placeholder="To">
+                                <input
+                                    type="number"
+                                    id="edge-weight-input"
+                                    placeholder="Weight"
+                                    value="Weight"
+                                >
+                            </div>
+                            <button id="add-edge-form-btn" class="btn success">
+                                Add Edge
+                            </button>
+                        </div>
+                    </div>
+                    <div class="algorithm-section">
+                        <h3>Choose Algorithm</h3>
+                        <div class="form-group">
+                            <label for="algorithm-select">Algorithm:</label>
+                            <select id="algorithm-select">
+                                <option value="">-- Select --</option>
+                                <option value="bfs">Breadth-First Search (BFS)</option>
+                                <option value="dfs">Depth-First Search (DFS)</option>
+                                <option value="dijkstra">Dijkstra's Shortest Path</option>
+                                <option value="bellman_ford">Bellman-Ford Shortest Path</option>
+                                <option value="prim">Prim's Minimum Spanning Tree</option>
+                                <option value="kruskal">Kruskal's MST</option>
+                                <option value="a_star">A* Search</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="start-node-group" style="display: none">
+                            <label for="start-node-select">Start Node:</label>
+                            <select id="start-node-select"></select>
+                        </div>
+                        <div class="form-group" id="goal-node-group" style="display: none">
+                            <label for="goal-node-select">Goal Node:</label>
+                            <select id="goal-node-select"></select>
+                        </div>
+                        <div class="algorithm-actions">
+                            <button id="run-algo-btn" class="btn primary">Run</button>
+                            <button id="next-step-btn" class="btn secondary" disabled>
+                                Next Step
+                            </button>
+                            <button id="reset-algo-btn" class="btn danger" disabled>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+                <section class="visualization-area">
+                    <div id="graph-container"></div>
+                </section>
+                <aside class="info-panel">
+                    <h2>Explanation</h2>
+                    <div id="final-result-display" class="card hidden">
+                        <h3>Final Result</h3>
+                        <div id="final-result-content"></div>
+                    </div>
+                    <div id="explanation-text" class="card">
+                        <p>
+                            Welcome to Pathfinder! Build your graph, choose an algorithm, and
+              visualize its steps.
+                        </p>
+                    </div>
+                    <h2>Current State</h2>
+                    <div id="current-state-display" class="card">
+                        <pre></pre>
+                    </div>
+                </aside>
+            </main>
+            <footer class="footer">
+                <p>&copy; 2025 Pathfinder. Built for learning.</p>
+            </footer>
+        </div>
+        <!-- formatting input node modal -->
+        <div id="custom-modal-overlay" class="hidden">
+            <div id="custom-modal">
+                <h3 id="modal-title">Enter Node ID</h3>
+                <p id="modal-text">Please provide a unique ID for the new node.</p>
+                <input type="text" id="modal-input" placeholder="Node ID">
+                <div class="modal-actions">
+                    <button id="modal-confirm-btn" class="btn primary">Confirm</button>
+                    <button id="modal-cancel-btn" class="btn danger">Cancel</button>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript" src="{{ url_for('static', filename='vis.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>
